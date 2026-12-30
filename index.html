@@ -1,0 +1,979 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
+  <title>Vigora — Hospital Records, Billing, Equipment and Location</title>
+  <meta name="description"
+    content="Vigora runs a hospital as one application: patient records, care, billing, equipment delivery, live location, alarms and visitor control under one sign-in." />
+  <meta name="theme-color" content="#FF5A1F" />
+  <link rel="icon" type="image/png" href="assets/images/codecit-logo.png" />
+
+  <!-- Fonts & Icons (exact match to reference Vigora page) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.5.0/remixicon.min.css" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+
+<body>
+  <!-- HEADER: Original dark glassmorphic bar with CodeCIT logo + 7-Role Login Dropdown -->
+  <header class="site-header" id="siteHeader">
+    <nav class="container site-nav" aria-label="Main navigation">
+      <a href="#top" class="header-brand" aria-label="CodeCIT — Vigora Home">
+        <img src="assets/images/codecit-logo.png" alt="CodeCIT — Decoding Problems" class="header-logo" />
+      </a>
+
+      <div class="login-dropdown-wrap" id="headerLoginDropdown">
+        <button type="button" class="login-trigger" id="headerLoginToggle" aria-expanded="false" aria-haspopup="menu"
+          aria-controls="headerLoginMenu">
+          <i class="ri-login-box-line" aria-hidden="true"></i>
+          <span>Login</span>
+          <i class="ri-arrow-down-s-line login-trigger-chevron" aria-hidden="true"></i>
+        </button>
+
+        <div class="login-menu" id="headerLoginMenu" role="menu" aria-label="Select user role to log in" hidden>
+          <div class="login-menu-header">
+            <div class="login-menu-title">Role-Based Sign In</div>
+            <div class="login-menu-subtitle">Choose your Vigora / Medplus workspace</div>
+          </div>
+          <div class="login-menu-list" id="loginRoleList">
+            <button type="button" class="login-role-btn" role="menuitem" data-role="clinician">
+              <span class="login-role-icon"><i class="ri-stethoscope-line" aria-hidden="true"></i></span>
+              <span class="login-role-info">
+                <span class="login-role-name">Clinician</span>
+                <span class="login-role-route">Clinical charting &amp; orders</span>
+              </span>
+              <i class="ri-arrow-right-s-line login-role-arrow" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="login-role-btn" role="menuitem" data-role="nurse">
+              <span class="login-role-icon"><i class="ri-nurse-line" aria-hidden="true"></i></span>
+              <span class="login-role-info">
+                <span class="login-role-name">Nurse</span>
+                <span class="login-role-route">Census, eMAR &amp; bedside care</span>
+              </span>
+              <i class="ri-arrow-right-s-line login-role-arrow" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="login-role-btn" role="menuitem" data-role="front-desk">
+              <span class="login-role-icon"><i class="ri-user-received-2-line" aria-hidden="true"></i></span>
+              <span class="login-role-info">
+                <span class="login-role-name">Front-desk</span>
+                <span class="login-role-route">Registration &amp; appointments</span>
+              </span>
+              <i class="ri-arrow-right-s-line login-role-arrow" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="login-role-btn" role="menuitem" data-role="biller">
+              <span class="login-role-icon"><i class="ri-receipt-line" aria-hidden="true"></i></span>
+              <span class="login-role-info">
+                <span class="login-role-name">Biller</span>
+                <span class="login-role-route">Claims, revenue &amp; AR</span>
+              </span>
+              <i class="ri-arrow-right-s-line login-role-arrow" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="login-role-btn" role="menuitem" data-role="hme-intake">
+              <span class="login-role-icon"><i class="ri-stack-line" aria-hidden="true"></i></span>
+              <span class="login-role-info">
+                <span class="login-role-name">HME Intake</span>
+                <span class="login-role-route">Prior auth, stock &amp; dispatch</span>
+              </span>
+              <i class="ri-arrow-right-s-line login-role-arrow" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="login-role-btn" role="menuitem" data-role="driver">
+              <span class="login-role-icon"><i class="ri-truck-line" aria-hidden="true"></i></span>
+              <span class="login-role-info">
+                <span class="login-role-name">Driver</span>
+                <span class="login-role-route">Assigned deliveries &amp; POD</span>
+              </span>
+              <i class="ri-arrow-right-s-line login-role-arrow" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="login-role-btn" role="menuitem" data-role="admin">
+              <span class="login-role-icon"><i class="ri-shield-keyhole-line" aria-hidden="true"></i></span>
+              <span class="login-role-info">
+                <span class="login-role-name">Admin</span>
+                <span class="login-role-route">Access policies &amp; audit logs</span>
+              </span>
+              <i class="ri-arrow-right-s-line login-role-arrow" aria-hidden="true"></i>
+            </button>
+          </div>
+          <div class="login-menu-footer">
+            <i class="ri-lock-line" aria-hidden="true"></i>
+            <span>Server-authenticated OAuth2 / PKCE</span>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- 1. HERO SECTION -->
+    <section class="hero-section">
+      <div class="hero-bg">
+        <img src="assets/images/vigora-hero.jpg"
+          alt="Abstract hospital floor plan with patient and equipment positions marked" />
+        <div class="hero-overlay-v"></div>
+        <div class="hero-overlay-h"></div>
+      </div>
+      <div class="hero-dots"></div>
+
+      <div class="container hero-inner">
+        <div class="reveal">
+          <nav aria-label="Breadcrumb" class="breadcrumb">
+            <a href="#top">Home</a>
+            <i class="ri-arrow-right-s-line" aria-hidden="true"></i>
+            <a href="#modules">Work</a>
+            <i class="ri-arrow-right-s-line" aria-hidden="true"></i>
+            <span class="breadcrumb-current">Vigora</span>
+          </nav>
+        </div>
+
+        <div class="hero-grid">
+          <div class="hero-col-left">
+            <div class="reveal" data-delay="60">
+              <div class="hero-pill">
+                <span class="hero-pill-dot pulse-dot"></span>
+                <span class="hero-pill-text">Vigora · product writeup</span>
+              </div>
+            </div>
+
+            <div class="reveal" data-delay="120">
+              <h1 class="hero-h1">
+                One sign-in for the whole
+                facility.
+                <span>Chart, bill, equipment and floor.</span>
+              </h1>
+            </div>
+
+            <div class="reveal" data-delay="180">
+              <p class="hero-desc">
+                Vigora runs a hospital or care facility as one application: patient records, clinical care, billing,
+                medical equipment and delivery, live location, safety alarms and visitor control. The record, billing
+                and equipment functions have a working build; the location, alarm and AI functions are specified here
+                and marked proposed.
+              </p>
+            </div>
+
+            <div class="reveal" data-delay="240">
+              <div class="hero-actions">
+                <button type="button" class="btn-primary" data-scroll-target="modules">
+                  See all 55 modules
+                  <i class="ri-arrow-down-line" aria-hidden="true"></i>
+                </button>
+                <button type="button" class="btn-ghost-dark" data-scroll-target="problems">
+                  What it replaces
+                  <i class="ri-arrow-right-line" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="reveal" data-delay="300">
+              <div class="hero-meta">
+                <span class="hero-meta-item">
+                  <i class="ri-file-list-3-line" aria-hidden="true"></i>
+                  HL7 FHIR data model
+                </span>
+                <span class="hero-meta-item">
+                  <i class="ri-shield-keyhole-line" aria-hidden="true"></i>
+                  Server-enforced roles
+                </span>
+                <span class="hero-meta-item">
+                  <i class="ri-history-line" aria-hidden="true"></i>
+                  One audit trail
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-col-right">
+            <div class="reveal" data-delay="260">
+              <div class="hero-stats">
+                <div class="hero-stat-card">
+                  <span class="hero-stat-val tabular-nums">55</span>
+                  <span class="hero-stat-label">Modules</span>
+                </div>
+                <div class="hero-stat-card">
+                  <span class="hero-stat-val tabular-nums">09</span>
+                  <span class="hero-stat-label">Groups</span>
+                </div>
+                <div class="hero-stat-card">
+                  <span class="hero-stat-val tabular-nums">05</span>
+                  <span class="hero-stat-label">Build statuses</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal" data-delay="360">
+          <div class="hero-notice">
+            <span class="hero-notice-tag">
+              <i class="ri-draft-line" aria-hidden="true"></i>
+              Designed, not certified
+            </span>
+            <p>
+              Vigora is designed against HL7 and HIPAA. A formal HIPAA compliance review is still to be carried out, and
+              payments, eligibility checks and payer replies are simulated in the demo build.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. PROBLEMS VIGORA SOLVES -->
+    <section id="problems" class="section-pad bg-surface-light">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header-main">
+            <div class="reveal"><span class="eyebrow">Problems Vigora solves</span></div>
+            <div class="reveal" data-delay="80">
+              <h2 class="section-title">Nine gaps a hospital lives with, closed by one system</h2>
+            </div>
+          </div>
+          <div class="section-header-side">
+            <div class="reveal" data-delay="140">
+              <p class="section-subtitle">
+                Each of these is a place where staff currently re-key data, hunt for equipment, or find out about a
+                problem too late. The right-hand column is what the same moment looks like inside Vigora.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="problems-grid">
+          <div class="problems-table-col">
+            <div class="reveal">
+              <div class="table-card">
+                <div class="table-head-problems">
+                  <span class="col-label col-span-5">Today</span>
+                  <span class="col-label col-label-accent col-span-7">Inside Vigora</span>
+                </div>
+                <div id="problemsList"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="problems-card-col">
+            <div class="reveal" data-delay="100" style="height:100%;">
+              <div class="dark-feature-card">
+                <div class="glow-orb glow-orb-card"></div>
+                <div class="dark-feature-content">
+                  <span class="icon-box-dark">
+                    <i class="ri-merge-cells-horizontal" aria-hidden="true"></i>
+                  </span>
+                  <h3>One application, nine groups, one record</h3>
+                  <p>
+                    A patient is registered once. The chart, the equipment order, the bill and the floor plan all point
+                    at that same record, so nobody types the same detail into a second system.
+                  </p>
+                  <ul class="dark-check-list">
+                    <li><i class="ri-check-double-line" aria-hidden="true"></i>One sign-in for every role</li>
+                    <li><i class="ri-check-double-line" aria-hidden="true"></i>One audit trail across the whole facility
+                    </li>
+                    <li><i class="ri-check-double-line" aria-hidden="true"></i>Location events stay out of billing</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MODULES AND FEATURES -->
+    <section id="modules" class="section-pad bg-surface-alt">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header-main">
+            <div class="reveal"><span class="eyebrow">Modules and features</span></div>
+            <div class="reveal" data-delay="80">
+              <h2 class="section-title">55 modules, nine groups, every status stated</h2>
+            </div>
+          </div>
+          <div class="section-header-side">
+            <div class="reveal" data-delay="140">
+              <p class="section-subtitle">
+                Nothing here is marked as shipped unless it is. Pick a group to read what each module does and how far
+                it has actually got.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal" data-delay="60">
+          <div class="status-legend">
+            <div class="status-legend-inner">
+              <span class="status-legend-item">
+                <span class="status-badge status-built">Built</span>
+                <span class="status-legend-note">A tested end-to-end flow</span>
+              </span>
+              <span class="status-legend-item">
+                <span class="status-badge status-demo">Demo</span>
+                <span class="status-legend-note">A working, simplified version</span>
+              </span>
+              <span class="status-legend-item">
+                <span class="status-badge status-read-only">Read-only</span>
+                <span class="status-legend-note">Views other data</span>
+              </span>
+              <span class="status-legend-item">
+                <span class="status-badge status-simulated">Simulated</span>
+                <span class="status-legend-note">Produces demo results</span>
+              </span>
+              <span class="status-legend-item">
+                <span class="status-badge status-proposed">Proposed</span>
+                <span class="status-legend-note">Specified, not confirmed as built</span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="modules-grid">
+          <div class="modules-nav-col">
+            <div class="reveal">
+              <div class="modules-nav-box">
+                <div class="modules-nav-list scrollbar-hide" id="moduleTabs" role="tablist" aria-label="Module groups">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="modules-panel-col">
+            <div class="reveal" data-delay="80" style="height:100%;">
+              <div class="module-panel" id="modulePanel" role="tabpanel"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. PATIENT JOURNEY -->
+    <section id="journey" class="section-pad bg-surface-light">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header-main">
+            <div class="reveal"><span class="eyebrow">Patient journey</span></div>
+            <div class="reveal" data-delay="80">
+              <h2 class="section-title">Six steps, from registration to discharge</h2>
+            </div>
+          </div>
+          <div class="section-header-side">
+            <div class="reveal" data-delay="140">
+              <p class="section-subtitle">
+                Nurses give bedside care alongside these steps, and safety alarms can fire at any time while the
+                bracelet is live. Equipment runs as its own branch off the visit.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal">
+          <div class="journey-shell">
+            <div class="journey-track-wrap">
+              <div class="journey-line-bg"></div>
+              <div class="journey-line-fill" id="journeyProgressLine" style="width:16.67%;"></div>
+              <div class="journey-steps scrollbar-hide" id="journeySteps"></div>
+            </div>
+
+            <div class="journey-detail-grid">
+              <div class="journey-detail-main" id="journeyDetail"></div>
+              <div class="journey-branch" id="journeyBranch">
+                <div class="branch-head">
+                  <i class="ri-git-branch-line" aria-hidden="true"></i>
+                  <span>Equipment branch</span>
+                </div>
+                <p class="branch-desc">
+                  Orders leave the chart without leaving the record, so stock, driver and delivery stay attached to the
+                  same visit.
+                </p>
+                <ul class="branch-list" id="equipmentBranchList"></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal" data-delay="100">
+          <div class="alert-strip">
+            <span class="alert-strip-tag">
+              <i class="ri-alarm-warning-line" aria-hidden="true"></i>
+              Alarms can fire here
+            </span>
+            <p>
+              Between registration and discharge a bracelet can alarm at any moment. That is why an alarm ends in a
+              record and a named recipient, not just a notification on a screen.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. ALARMS AND RESPONSE -->
+    <section id="alarms" class="section-pad alarms-section">
+      <div class="glow-orb alarms-glow"></div>
+      <div class="container alarms-inner">
+        <div class="section-header">
+          <div class="section-header-main">
+            <div class="reveal"><span class="eyebrow eyebrow-dark">Alarms and response</span></div>
+            <div class="reveal" data-delay="80">
+              <h2 class="section-title section-title-dark">More than 20 alarm types. One named first recipient.</h2>
+            </div>
+          </div>
+          <div class="section-header-side">
+            <div class="reveal" data-delay="140">
+              <p class="section-subtitle section-subtitle-dark">
+                Each alarm carries a criticality and a recipient, and escalation follows if nobody reacts. Pick a
+                trigger to see who is called first and what the record shows afterwards.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="alarms-grid">
+          <div class="alarms-list-col">
+            <div class="reveal">
+              <div class="alarms-box" id="alarmList"></div>
+            </div>
+          </div>
+          <div class="alarms-detail-col">
+            <div class="reveal" data-delay="80" style="height:100%;">
+              <div class="alarm-detail-card" id="alarmDetail"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. ROLES AND ACCESS -->
+    <section id="roles" class="section-pad bg-surface-light">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header-main">
+            <div class="reveal"><span class="eyebrow">Roles and access</span></div>
+            <div class="reveal" data-delay="80">
+              <h2 class="section-title">Ten roles. Each sees only what the job needs.</h2>
+            </div>
+            <div class="reveal" data-delay="140">
+              <p class="section-subtitle" style="max-width:36rem;">
+                Rights are set to read or write by module, user and branch, and enforced by the server rather than the
+                browser. A driver sees stops and proof; a biller sees no location at all.
+              </p>
+            </div>
+          </div>
+          <div class="section-header-side">
+            <div class="reveal" data-delay="180">
+              <div class="roles-toggle-wrap">
+                <button type="button" class="toggle-btn" id="locationFilterBtn" aria-pressed="false">
+                  <span class="toggle-track"><span class="toggle-knob"></span></span>
+                  <span>Location access only</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal">
+          <div class="table-card">
+            <div class="table-head-roles">
+              <span class="col-label col-span-3">Role</span>
+              <span class="col-label col-span-4">What they do</span>
+              <span class="col-label col-label-accent col-span-5">Location visibility</span>
+            </div>
+            <div id="rolesTableBody"></div>
+            <div class="table-footer-bar">
+              <p id="rolesCountText">Showing <strong class="tabular-nums">10</strong> of 10 roles</p>
+              <p class="table-footer-muted">Administrator access is granted as needed, and every access is logged.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. ARCHITECTURE -->
+    <section id="architecture" class="section-pad bg-surface-alt">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header-main">
+            <div class="reveal"><span class="eyebrow">Architecture</span></div>
+            <div class="reveal" data-delay="80">
+              <h2 class="section-title">Vigora is one application, in four layers</h2>
+            </div>
+          </div>
+          <div class="section-header-side">
+            <div class="reveal" data-delay="140">
+              <p class="section-subtitle">
+                The layering exists for one reason: the live position stream is far too noisy, and far too sensitive, to
+                be allowed into a clinical record.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="arch-grid">
+          <div class="arch-layers-col">
+            <div class="arch-layers-list" id="archLayersList"></div>
+          </div>
+
+          <div class="arch-side-col">
+            <div class="reveal" data-delay="100">
+              <div class="store-cards-grid">
+                <div class="store-card">
+                  <span class="store-icon-sm"><i class="ri-file-list-3-line" aria-hidden="true"></i></span>
+                  <h4>Clinical record</h4>
+                  <p>Patients, visits, charts, orders, bills and equipment orders.</p>
+                </div>
+                <div class="store-card is-orange">
+                  <span class="store-icon-sm"><i class="ri-radar-line" aria-hidden="true"></i></span>
+                  <h4>Live position data</h4>
+                  <p>Positions, zone presence and tag status, kept in a separate store.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="reveal" data-delay="160">
+              <div class="interfaces-card">
+                <div class="interfaces-head">
+                  <i class="ri-plug-2-line" aria-hidden="true"></i>
+                  <span>Interfaces</span>
+                </div>
+                <div class="chip-row" style="margin-top:0;">
+                  <span class="proto-chip">REST</span>
+                  <span class="proto-chip">SOAP</span>
+                  <span class="proto-chip">OAuth2</span>
+                  <span class="proto-chip">API</span>
+                  <span class="proto-chip">HL7</span>
+                  <span class="proto-chip">FHIR</span>
+                </div>
+                <ul class="interfaces-list" id="interfacesNotesList"></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. SECURITY, PRIVACY AND COMPLIANCE -->
+    <section id="security" class="section-pad bg-surface-light">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header-main">
+            <div class="reveal"><span class="eyebrow">Security, privacy and compliance</span></div>
+            <div class="reveal" data-delay="80">
+              <h2 class="section-title">What is in place, and what is still needed</h2>
+            </div>
+          </div>
+          <div class="section-header-side">
+            <div class="reveal" data-delay="140">
+              <p class="section-subtitle">
+                Vigora is designed in line with HL7 and the HIPAA framework, but designed is not certified. This is the
+                honest split between what exists and what has to be finished before real patient data goes in.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal">
+          <div class="compliance-box">
+            <div class="compliance-top">
+              <h3>Six requirements, assessed honestly</h3>
+              <div class="compliance-legend">
+                <span style="display:inline-flex;align-items:center;gap:6px;color:var(--text-muted);">
+                  <span class="legend-dot" style="background-color:var(--text-dim);"></span>
+                  In place today
+                </span>
+                <span style="display:inline-flex;align-items:center;gap:6px;color:var(--accent);">
+                  <span class="legend-dot" style="background-color:var(--accent);"></span>
+                  Still needed
+                </span>
+              </div>
+            </div>
+            <div class="table-head-security">
+              <span class="col-label col-span-3">Requirement</span>
+              <span class="col-label col-span-4">In place today</span>
+              <span class="col-label col-label-accent col-span-5">Still needed</span>
+            </div>
+            <div id="complianceList"></div>
+          </div>
+        </div>
+
+        <div class="reveal" data-delay="80">
+          <div class="alert-strip alert-strip-sec">
+            <span class="alert-strip-tag">
+              <i class="ri-draft-line" aria-hidden="true"></i>
+              Still to be done
+            </span>
+            <p>
+              A formal HIPAA compliance review has not been carried out. Until it is, the build runs on synthetic data
+              and nothing here should be read as a certification.
+            </p>
+          </div>
+        </div>
+
+        <div class="reveal" data-delay="120">
+          <div class="law-wrap">
+            <div class="law-head">
+              <h3>The law, in three plain statements</h3>
+              <span>Dates that shape the build, and the one rule that always applies</span>
+            </div>
+            <div class="law-grid" id="lawCardsGrid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. DEPLOYMENT AND DELIVERY -->
+    <section id="delivery" class="section-pad bg-surface-alt">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header-main">
+            <div class="reveal"><span class="eyebrow">Deployment and delivery</span></div>
+            <div class="reveal" data-delay="80">
+              <h2 class="section-title">Five phases, each with a gate to pass</h2>
+            </div>
+          </div>
+          <div class="section-header-side">
+            <div class="reveal" data-delay="140">
+              <p class="section-subtitle">
+                Rollout covers requirements, hardware, floor plans and zones, then integrations, then user accounts,
+                alarms and training. No phase starts before the one behind it has passed its gate.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="phases-wrap">
+          <div class="phases-line"></div>
+          <div class="phases-grid" id="phasesGrid"></div>
+        </div>
+
+        <div class="reveal" data-delay="100">
+          <div class="pilot-measures">
+            <div class="pilot-measures-label">
+              <span class="module-icon-sq" style="width:2.25rem;height:2.25rem;">
+                <i class="ri-ruler-line" aria-hidden="true"></i>
+              </span>
+              <p>Pilot measures<br />to agree first</p>
+            </div>
+            <div class="measures-list" id="pilotMeasuresList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. ORIGINAL PILOT CTA BANNER -->
+    <section class="section-pad bg-surface-light">
+      <div class="container">
+        <div class="reveal">
+          <div class="pilot-cta-card">
+            <div class="glow-orb pilot-glow-1"></div>
+            <div class="glow-orb pilot-glow-2"></div>
+            <div class="pilot-cta-grid">
+              <div class="pilot-cta-left">
+                <div class="hero-pill">
+                  <span class="hero-pill-dot"></span>
+                  <span class="hero-pill-text">Next step: one ward, measured</span>
+                </div>
+                <h2>Start with the written requirement, then pilot a single block</h2>
+                <p>
+                  The sensible first move is to agree which modules are must-have, walk the floors that matter, test
+                  accuracy where the staff actually work, and measure the five pilot numbers before any date is promised
+                  for the rest.
+                </p>
+                <div class="hero-meta" style="padding-top:0.25rem;">
+                  <span class="hero-meta-item">
+                    <i class="ri-file-text-line" aria-hidden="true"></i>
+                    Full writeup available on request
+                  </span>
+                  <span class="hero-meta-item">
+                    <i class="ri-shield-check-line" aria-hidden="true"></i>
+                    Security review before the pilot starts
+                  </span>
+                </div>
+              </div>
+
+              <div class="pilot-cta-right">
+                <button type="button" class="btn-primary" data-scroll-target="enquiry">
+                  Talk about the pilot
+                  <i class="ri-mail-send-line" aria-hidden="true"></i>
+                </button>
+                <a href="#modules" class="btn-ghost-dark" data-scroll-target="modules">
+                  More of our work
+                  <i class="ri-arrow-right-line" aria-hidden="true"></i>
+                </a>
+                <button type="button" class="btn-link-muted" data-scroll-target="modules">
+                  Back to the modules
+                  <i class="ri-arrow-up-line" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. ENQUIRY / CTA SECTION (blends seamlessly into Vigora's design) -->
+    <section id="enquiry" class="section-pad bg-surface-alt">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header-main">
+            <div class="reveal"><span class="eyebrow">Enquiry &amp; Pilot Request</span></div>
+            <div class="reveal" data-delay="80">
+              <h2 class="section-title">Connect with our team about Vigora</h2>
+            </div>
+          </div>
+          <div class="section-header-side">
+            <div class="reveal" data-delay="140">
+              <p class="section-subtitle">
+                Hospitals, healthcare facilities, nursing homes, pathologists, doctors and investors can send an enquiry
+                below to schedule a walkthrough or discuss a pilot rollout.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="enquiry-grid">
+          <div class="enquiry-info-col">
+            <div class="reveal" style="height:100%;">
+              <div class="dark-feature-card">
+                <div class="glow-orb glow-orb-card"></div>
+                <div class="dark-feature-content">
+                  <span class="icon-box-dark">
+                    <i class="ri-customer-service-2-line" aria-hidden="true"></i>
+                  </span>
+                  <h3>Share your facility or investment inquiry</h3>
+                  <p>
+                    Tell us which organization type you represent and what modules matter most to your operation. Every
+                    submission is validated server-side and recorded with a reference number.
+                  </p>
+                  <ul class="dark-check-list">
+                    <li><i class="ri-hospital-line" aria-hidden="true"></i>Hospitals, nursing homes &amp; healthcare
+                      facilities</li>
+                    <li><i class="ri-stethoscope-line" aria-hidden="true"></i>Pathologists &amp; clinical practitioners
+                    </li>
+                    <li><i class="ri-funds-line" aria-hidden="true"></i>Investors &amp; strategic partners</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="enquiry-form-col">
+            <div class="reveal" data-delay="80" style="height:100%;">
+              <div class="enquiry-form-card">
+                <div id="enquiryAlert" class="form-alert" role="alert" hidden></div>
+
+                <form id="enquiryForm" class="enquiry-form" novalidate style="margin-top:0.25rem;">
+                  <!-- Honeypot field for automated bots -->
+                  <div class="sr-only" aria-hidden="true">
+                    <label for="enqWebsite">Website</label>
+                    <input type="text" id="enqWebsite" name="website" tabindex="-1" autocomplete="off" />
+                  </div>
+
+                  <div class="form-field">
+                    <label class="form-label" for="enqName">
+                      Name <span class="form-required">*</span>
+                    </label>
+                    <input type="text" id="enqName" name="name" class="form-input" placeholder="Full name"
+                      autocomplete="name" required />
+                    <span class="field-error" id="errName"></span>
+                  </div>
+
+                  <div class="form-field">
+                    <label class="form-label" for="enqPhone">
+                      Phone Number <span class="form-required">*</span>
+                    </label>
+                    <input type="tel" id="enqPhone" name="phone" class="form-input" placeholder="+1 (555) 234-5678"
+                      autocomplete="tel" required />
+                    <span class="field-error" id="errPhone"></span>
+                  </div>
+
+                  <div class="form-field">
+                    <label class="form-label" for="enqEmail">
+                      Email <span class="form-required">*</span>
+                    </label>
+                    <input type="email" id="enqEmail" name="email" class="form-input" placeholder="you@organization.com"
+                      autocomplete="email" required />
+                    <span class="field-error" id="errEmail"></span>
+                  </div>
+
+                  <div class="form-field">
+                    <label class="form-label" for="enqService">
+                      Services <span class="form-required">*</span>
+                    </label>
+                    <select id="enqService" name="service" class="form-select" required>
+                      <option value="">Select a category</option>
+                      <option value="Hospitals">Hospitals</option>
+                      <option value="Healthcare Facilities">Healthcare Facilities</option>
+                      <option value="Nursing Homes">Nursing Homes</option>
+                      <option value="Pathologists">Pathologists</option>
+                      <option value="Doctors">Doctors</option>
+                      <option value="Investors">Investors</option>
+                      <option value="Others">Others</option>
+                    </select>
+                    <span class="field-error" id="errService"></span>
+                  </div>
+
+                  <div class="form-field form-full">
+                    <label class="form-label" for="enqRemarks">Remarks</label>
+                    <textarea id="enqRemarks" name="remarks" class="form-textarea"
+                      placeholder="Share your requirements, facility size, or preferred time to connect..."
+                      maxlength="2000"></textarea>
+                    <span class="field-error" id="errRemarks"></span>
+                  </div>
+
+                  <div class="form-field form-full">
+                    <label class="form-label" for="enqCaptcha">
+                      Captcha Verification <span class="form-required">*</span>
+                    </label>
+                    <div class="captcha-row">
+                      <div class="captcha-img-wrap" id="captchaBox">
+                        <img id="captchaImg" src="backend/enquiry/captcha.php"
+                          data-endpoint="backend/enquiry/captcha.php" alt="Security verification code"
+                          class="captcha-img" width="180" height="54" loading="eager" />
+                        <span id="captchaFallback" class="captcha-fallback" hidden>
+                          <i class="ri-server-line" aria-hidden="true"></i>
+                          <span>Open via localhost</span>
+                        </span>
+                      </div>
+                      <button type="button" id="captchaRefreshBtn" class="captcha-refresh-btn"
+                        aria-label="Refresh captcha image">
+                        <i class="ri-refresh-line" aria-hidden="true"></i>
+                        <span>Refresh</span>
+                      </button>
+                      <input type="text" id="enqCaptcha" name="captcha" class="form-input captcha-input"
+                        placeholder="Enter code" autocomplete="off" maxlength="8" required />
+                    </div>
+                    <span class="field-error" id="errCaptcha"></span>
+                  </div>
+
+                  <div class="form-full form-submit-row">
+                    <span class="form-privacy-caption">
+                      <i class="ri-shield-check-line" aria-hidden="true"></i>
+                      Protected by CSRF &amp; server-side CAPTCHA verification.
+                    </span>
+                    <button type="submit" id="enquirySubmitBtn" class="btn-primary">
+                      <span>Submit Enquiry</span>
+                      <i class="ri-send-plane-line" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER: Minimal dark #060a12 layout matching reference Screenshot 2 -->
+  <footer class="vigora-footer">
+    <div class="container">
+      <div class="footer-main">
+        <div class="footer-brand">
+          <a href="#top" class="footer-brand-logo" aria-label="CODEC IT — Vigora Home">
+            <img src="assets/images/codecit-logo.png" alt="CODEC IT" />
+          </a>
+          <p class="footer-description">
+            Patient records, clinical care, billing, medical equipment delivery, live location, safety alarms and
+            visitor control — unified under one sign-in.
+          </p>
+          <div class="footer-socials">
+            <a href="#" class="footer-social-link" data-linkedin-placeholder="CONFIGURE_CODECIT_LINKEDIN_URL"
+              aria-label="LinkedIn (configure official CODEC IT LinkedIn URL)"
+              title="LinkedIn (configure official CODEC IT URL)">
+              <i class="ri-linkedin-fill" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-partner-logos" aria-label="Partner and client logos">
+          <div class="footer-partner-logo" title="NRNST Tech Private Limited">
+            <img src="assets/images/nrnst-logo.png" alt="NRNST" />
+          </div>
+          <a href="https://www.chsserviceprovider.com/hom-healthcare" target="_blank" rel="noopener noreferrer"
+            class="footer-partner-logo footer-partner-logo--client" title="CH'S Service Provider, Inc.">
+            <img src="assets/images/client-logo.png" alt="CHS Service Provider" />
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-divider" role="separator"></div>
+
+      <div class="footer-bottom">
+        <p class="footer-copyright">
+          &copy; <span id="footerYear">2026</span> CodeCIT, NRNST &amp; CH'S Service Provider, Inc. All rights reserved.
+        </p>
+        <div class="footer-bottom-links">
+          <a href="#security">Security &amp; Compliance</a>
+          <a href="#enquiry">Contact &amp; Enquiry</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- INDEPENDENT BOTTOM-LEFT LIVE DEMO ACCESS POPUP -->
+  <section id="liveDemoPopup" class="live-demo-popup" role="dialog" aria-label="Live Demo Access" aria-modal="false"
+    hidden>
+    <div class="live-demo-popup__header">
+      <div class="live-demo-popup__title-wrap">
+        <span class="live-demo-popup__icon" aria-hidden="true">
+          <i class="ri-key-2-line"></i>
+        </span>
+        <div>
+          <h2 class="live-demo-popup__title">Live Demo Access</h2>
+          <p class="live-demo-popup__subtitle">Choose a service to inspect</p>
+        </div>
+      </div>
+      <button type="button" id="liveDemoClose" class="live-demo-popup__close" aria-label="Close Live Demo Access popup">
+        <i class="ri-close-line" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <div class="demo-service-tabs" id="demoServiceTabs" role="tablist" aria-label="Demo services"></div>
+
+    <div class="live-demo-popup__body" id="liveDemoBody" role="tabpanel"></div>
+  </section>
+
+  <!-- INDEPENDENT BOTTOM-LEFT LIVE DEMO ACCESS TRIGGER -->
+  <button type="button" class="live-demo-trigger" id="liveDemoTrigger" aria-expanded="false"
+    aria-controls="liveDemoPopup" aria-label="Toggle Live Demo Access panel">
+    <span class="live-demo-trigger__icon" aria-hidden="true">
+      <i class="ri-key-2-line"></i>
+      <span class="live-demo-trigger__status">
+        <span class="live-demo-trigger__ping"></span>
+      </span>
+    </span>
+    <span class="live-demo-trigger__text">
+      <span class="live-demo-trigger__title">Live Demo Access</span>
+      <span class="live-demo-trigger__sub">Medplus &amp; Tracking Logins</span>
+    </span>
+    <i class="ri-arrow-down-s-line live-demo-trigger__chevron" aria-hidden="true"></i>
+  </button>
+
+  <!-- ROLE LOGIN FEEDBACK MODAL -->
+  <div class="modal-backdrop" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <span class="modal-icon" id="authModalIcon">
+            <i class="ri-shield-user-line" aria-hidden="true"></i>
+          </span>
+          <div>
+            <div class="modal-title" id="authModalTitle">Role Authentication</div>
+            <div class="modal-kicker" id="authModalKicker">Medplus OAuth2 / PKCE</div>
+          </div>
+        </div>
+        <button type="button" class="modal-close" id="authModalClose" aria-label="Close dialog">
+          <i class="ri-close-line" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div class="modal-body" id="authModalBody"></div>
+      <div class="modal-footer" id="authModalFooter"></div>
+    </div>
+  </div>
+
+  <script src="assets/js/script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,15 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Stored enquiry submissions and logs
+storage/*.jsonl
+storage/*.log
+storage/*.sqlite
+
+# OS / Editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
